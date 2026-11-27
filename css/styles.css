@@ -1,19 +1,23 @@
 /* =========================================
    CASA HOGAR SAN ANTONIO DE PADUA
-   Identidad editorial contemporánea
+   Versión semántica, sin Bootstrap
    ========================================= */
 
 :root {
-  --navy: #10223A;
-  --ink: #14243B;
-  --blue: #48B8F0;
-  --deep-blue: #1F6FA3;
-  --gold: #D9B94D;
-  --paper: #F1F0ED;
-  --white: #FFFFFF;
+  --navy: #10223a;
+  --ink: #14243b;
+  --blue: #48b8f0;
+  --deep-blue: #1f6fa3;
+  --gold: #d9b94d;
+  --paper: #f1f0ed;
+  --white: #ffffff;
+  /* Margen lateral: centra el contenido a 1140px máx. sin usar <div class="container"> */
+  --gutter: max(1.25rem, calc((100% - 1140px) / 2));
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -29,32 +33,112 @@ body {
   font-family: "Figtree", sans-serif;
 }
 
-h1, h2, blockquote {
+img {
+  max-width: 100%;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+blockquote {
   font-family: "Fraunces", serif;
   font-weight: 600;
 }
-
 h1 {
   max-width: 850px;
   font-size: clamp(3.2rem, 7.5vw, 7rem);
   line-height: 0.96;
   letter-spacing: -0.05em;
 }
-
 h2 {
   font-size: clamp(2.4rem, 4.6vw, 4.6rem);
   line-height: 1.04;
   letter-spacing: -0.04em;
 }
-
 p {
   line-height: 1.75;
 }
 
-.site-nav {
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid transparent;
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.88rem;
+}
+.btn-gold {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--navy);
+}
+.btn-gold:hover {
+  border-color: #c3a43b;
+  background: #c3a43b;
+}
+.btn-outline {
+  border-color: var(--white);
+  background: transparent;
+  color: var(--white);
+}
+.btn-outline:hover {
+  background: var(--white);
+  color: var(--navy);
+}
+
+/* ---------- Navegación ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 10;
   background: rgba(241, 240, 237, 0.96);
   border-bottom: 1px solid rgba(20, 36, 59, 0.08);
   backdrop-filter: blur(12px);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px var(--gutter);
 }
 
 .brand {
@@ -66,77 +150,65 @@ p {
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.1;
+  text-decoration: none;
 }
-
 .brand:hover {
   color: var(--deep-blue);
 }
-
 .brand small {
   font-size: 0.62rem;
   font-weight: 500;
   letter-spacing: 0.12em;
 }
-
 .brand-mark {
   display: grid;
   place-items: center;
   width: 42px;
   height: 42px;
   border: 1px solid var(--gold);
-  color: var(--navy);
   font-family: "Fraunces", serif;
 }
 
-.nav-link {
+.nav-toggle {
+  display: none;
+  padding: 6px 12px;
+  border: 1px solid rgba(20, 36, 59, 0.3);
+  background: transparent;
+  color: var(--navy);
+  font-size: 1.2rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+.nav-links a:not(.btn) {
   color: var(--ink);
   font-size: 0.88rem;
   font-weight: 600;
+  text-decoration: none;
 }
-
-.nav-link:hover {
+.nav-links a:not(.btn):hover {
   color: var(--deep-blue);
 }
 
-.btn-gold {
-  padding: 0.8rem 1.2rem;
-  border: 1px solid var(--gold);
-  background: var(--gold);
-  color: var(--navy);
-  font-weight: 700;
-}
-
-.btn-gold:hover {
-  border-color: #c3a43b;
-  background: #c3a43b;
-  color: var(--navy);
-}
-
-/* HERO PANORÁMICO
-   La imagen se desplaza automáticamente.
-   Con la foto panorámica final, el movimiento será más notorio.
-*/
+/* ---------- Hero ---------- */
 .hero {
   position: relative;
   display: flex;
+  align-items: center;
   min-height: 760px;
   min-height: 100svh;
-  align-items: center;
+  padding: 0 var(--gutter);
   overflow: hidden;
   background: var(--navy);
   color: var(--white);
 }
 
-.hero-panorama {
+.hero-image {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-}
-
-.hero-panorama img {
-  position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -145,36 +217,26 @@ p {
   will-change: transform;
 }
 
-/* El degradado ayuda a leer el texto sobre la fotografía. */
-.hero-overlay {
+/* Degradado para leer el texto (reemplaza al div .hero-overlay) */
+.hero::before {
+  content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
-    linear-gradient(90deg, rgba(16, 34, 58, 0.88) 0%, rgba(16, 34, 58, 0.57) 48%, rgba(16, 34, 58, 0.12) 100%),
+    linear-gradient(
+      90deg,
+      rgba(16, 34, 58, 0.88) 0%,
+      rgba(16, 34, 58, 0.57) 48%,
+      rgba(16, 34, 58, 0.12) 100%
+    ),
     linear-gradient(0deg, rgba(16, 34, 58, 0.45), transparent 55%);
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  padding-top: 110px;
-  padding-bottom: 100px;
-}
-
-.eyebrow {
-  margin-bottom: 1rem;
-  color: var(--deep-blue);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.17em;
-}
-
-.eyebrow-light {
-  color: var(--gold);
-}
-
-.eyebrow-dark {
-  color: var(--navy);
+  padding: 110px 0 100px;
 }
 
 .hero-copy {
@@ -186,9 +248,9 @@ p {
 
 .hero-footer {
   position: absolute;
-  right: 0;
+  right: var(--gutter);
   bottom: 30px;
-  left: 0;
+  left: var(--gutter);
   z-index: 2;
   display: flex;
   justify-content: space-between;
@@ -199,39 +261,71 @@ p {
   letter-spacing: 0.13em;
 }
 
-/* Movimiento lateral de la fotografía.
-   Se usa un desplazamiento moderado para evitar mostrar bordes vacíos.
-*/
 @keyframes panorama-move {
   from {
     transform: scale(1.12) translateX(2%);
   }
-
   to {
     transform: scale(1.12) translateX(-2%);
   }
 }
 
-.section {
-  padding: 115px 0;
+.eyebrow {
+  margin-bottom: 1rem;
+  color: var(--deep-blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  line-height: 1.4;
+}
+.eyebrow-light {
+  color: var(--gold);
+}
+.eyebrow-dark {
+  color: var(--navy);
 }
 
+/* ---------- Secciones ---------- */
+.section {
+  padding: 115px var(--gutter);
+}
 .section-paper {
   background: var(--paper);
 }
-
 .section-blue {
-  background: #DDEEF8;
+  background: #ddeef8;
 }
-
 .section-dark {
   background: var(--navy);
   color: var(--white);
 }
-
 .section-gold {
   background: var(--gold);
   color: var(--navy);
+}
+
+/* Dos columnas: la sección misma es la rejilla (article + figure/aside/address) */
+.split {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  align-items: center;
+  gap: 4rem;
+}
+.split-reverse {
+  grid-template-columns: 5fr 6fr;
+}
+.split-reverse > :first-child {
+  order: 2;
+}
+.split-reverse > :last-child {
+  order: 1;
+}
+#nueva-casa {
+  grid-template-columns: 7fr 4fr;
+}
+#donativos,
+#contacto {
+  align-items: start;
 }
 
 .body-copy {
@@ -240,34 +334,42 @@ p {
   color: #455366;
   font-size: 1.03rem;
 }
-
 .body-copy-dark {
-  color: #26384D;
+  color: #26384d;
 }
 
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+.section-heading .body-copy {
+  margin: 0;
+  max-width: 380px;
+}
+
+/* ---------- Fotos ---------- */
 .photo-frame {
   position: relative;
   overflow: hidden;
-  margin: 0;
   background: #d8e0e5;
 }
-
 .photo-frame img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-
 .photo-tall {
   height: 570px;
 }
-
 .photo-faith {
   height: 470px;
   max-width: 430px;
 }
-
 .photo-frame figcaption {
   position: absolute;
   right: 0;
@@ -286,17 +388,15 @@ blockquote {
   color: var(--navy);
   font-size: 1.8rem;
 }
-
-.section-heading {
-  margin-bottom: 3rem;
+blockquote p {
+  line-height: 1.3;
 }
 
+/* ---------- Talleres ---------- */
 .workshop-list {
-  margin-top: 3rem;
   border-top: 1px solid rgba(20, 36, 59, 0.25);
 }
-
-.workshop-row {
+.workshop-list li {
   display: grid;
   grid-template-columns: 130px 1fr 190px;
   align-items: center;
@@ -304,7 +404,6 @@ blockquote {
   padding: 25px 0;
   border-bottom: 1px solid rgba(20, 36, 59, 0.25);
 }
-
 .workshop-day,
 .workshop-time {
   color: var(--deep-blue);
@@ -312,80 +411,155 @@ blockquote {
   font-weight: 700;
   letter-spacing: 0.08em;
 }
-
-.workshop-row h3 {
-  margin: 0;
+.workshop-list h3 {
   color: var(--navy);
   font-family: "Fraunces", serif;
   font-size: 1.6rem;
 }
 
-.gallery-thumb {
+/* Franja de fotos: se adapta sola al número de <li> */
+.photo-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.photo-strip figure {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+}
+.photo-strip img {
   display: block;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-strip figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 10px 14px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ---------- Galería ---------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-auto-rows: 230px;
+  gap: 1rem;
+}
+.gallery-grid li:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.gallery-grid button {
+  display: block;
+  width: 100%;
+  height: 100%;
   padding: 0;
   overflow: hidden;
   border: 0;
   background: transparent;
-  cursor: pointer;
+  cursor: zoom-in;
 }
-
-.gallery-thumb img {
+.gallery-grid img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.5s ease;
 }
-
-.gallery-thumb:hover img {
+.gallery-grid button:hover img {
   transform: scale(1.035);
 }
 
-.gallery-wide {
-  height: 480px;
+/* ---------- Visor (dialog nativo) ---------- */
+.lightbox {
+  width: min(1100px, 94vw);
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  background: var(--navy);
+  color: var(--white);
+}
+.lightbox::backdrop {
+  background: rgba(10, 18, 30, 0.88);
+}
+.lightbox img {
+  display: block;
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  background: #0b1726;
+}
+.lightbox figcaption {
+  padding: 14px 20px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+.lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+}
+.lightbox-nav button {
+  position: absolute;
+  top: 40%;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--navy);
+  font-size: 1.3rem;
+}
+#visorPrev {
+  left: 12px;
+}
+#visorNext {
+  right: 12px;
 }
 
-.gallery-small {
-  height: 232px;
-}
-
-.small-note {
-  margin-top: 1.5rem;
-  color: #697586;
-  font-size: 0.82rem;
-}
-
-.light-note {
-  color: rgba(255, 255, 255, 0.65);
-}
-
+/* ---------- Nueva casa ---------- */
 .values-block {
   padding: 28px 32px;
   border: 1px solid rgba(16, 34, 58, 0.4);
 }
-
 .values-title {
   font-family: "Fraunces", serif;
   font-size: 1.35rem;
+  font-weight: 600;
   line-height: 1.3;
+  margin-bottom: 1rem;
 }
-
 .values-block ul {
-  margin: 0;
   padding-left: 1.2rem;
+  list-style: disc;
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 2;
 }
 
+/* ---------- Donativos ---------- */
 .donation-panel {
   padding: 35px;
   border: 1px solid rgba(217, 185, 77, 0.75);
   background: var(--navy);
   color: var(--white);
 }
-
 .donation-label {
   margin-bottom: 0.5rem;
   color: var(--gold);
@@ -393,13 +567,11 @@ blockquote {
   font-weight: 700;
   letter-spacing: 0.2em;
 }
-
 .donation-panel h3 {
   margin-bottom: 0.35rem;
   font-family: "Fraunces", serif;
   font-size: 1.7rem;
 }
-
 .bank-name {
   color: rgba(255, 255, 255, 0.7);
 }
@@ -408,24 +580,20 @@ blockquote {
   margin-top: 1.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
-
-.bank-line {
+.bank-data dt {
+  padding-top: 15px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.75rem;
+}
+.bank-data dd {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 15px 0;
+  padding: 4px 0 15px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
-
-.bank-line span {
-  display: block;
-  margin-bottom: 4px;
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 0.75rem;
-}
-
-.bank-line strong {
+.bank-data strong {
   font-size: 1.05rem;
   letter-spacing: 0.04em;
   overflow-wrap: anywhere;
@@ -439,66 +607,100 @@ blockquote {
   color: var(--gold);
   font-size: 0.78rem;
 }
-
 .copy-button:hover {
   background: var(--gold);
   color: var(--navy);
 }
-
 .tax-note {
-  margin: 18px 0 0;
+  margin-top: 18px;
   color: var(--gold);
   font-family: "Fraunces", serif;
   font-style: italic;
 }
-
 .copy-message {
   min-height: 20px;
-  margin: 8px 0 0;
+  margin-top: 8px;
   color: #c9e9d1;
   font-size: 0.82rem;
 }
 
-.contact-info {
+/* ---------- Contacto ---------- */
+address {
+  font-style: normal;
   border-top: 1px solid rgba(20, 36, 59, 0.2);
 }
-
-.contact-item {
+.contact-list li {
   display: grid;
   grid-template-columns: 55px 1fr;
   gap: 15px;
   padding: 28px 0;
   border-bottom: 1px solid rgba(20, 36, 59, 0.2);
 }
-
 .contact-number {
   color: var(--deep-blue);
   font-family: "Fraunces", serif;
   font-size: 1.5rem;
 }
-
-.contact-item h3 {
+.contact-list h3 {
   margin-bottom: 12px;
   font-family: "Fraunces", serif;
   font-size: 1.6rem;
 }
-
-.contact-item p {
+.contact-list p {
   margin-bottom: 8px;
 }
-
-.contact-item a {
+.contact-list a {
   color: var(--deep-blue);
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 
+/* ---------- Mapa ---------- */
+.map-frame {
+  position: relative;
+  grid-column: 1 / -1;
+  margin-top: 1.5rem;
+  background: #d8e0e5;
+}
+.map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 440px;
+  border: 5px solid var(--gold);
+}
+.map-card {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 300px;
+  padding: 24px;
+  background: var(--navy);
+  color: var(--white);
+}
+.map-card .eyebrow {
+  margin-bottom: 0.5rem;
+}
+.map-card h3 {
+  font-family: "Fraunces", serif;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+.map-card p:not(.eyebrow) {
+  margin: 0.5rem 0 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.map-card .btn {
+  margin: 0 6px 6px 0;
+}
+
+/* ---------- Pie ---------- */
 .site-footer {
-  padding: 30px 0;
+  padding: 30px var(--gutter);
   background: var(--navy);
   color: rgba(255, 255, 255, 0.82);
 }
-
 .footer-main {
   display: flex;
   justify-content: space-between;
@@ -506,147 +708,127 @@ blockquote {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
 }
-
-.site-footer p {
-  margin: 18px 0 0;
+.footer-quote {
+  margin-top: 18px;
+  padding: 0;
+  border: 0;
   color: var(--gold);
-  font-family: "Fraunces", serif;
   font-size: 1.05rem;
   font-style: italic;
 }
 
-.gallery-modal .modal-content {
-  background: var(--paper);
-  color: var(--navy);
-}
-
-.gallery-modal .modal-header {
-  padding: 25px 4vw;
-  border-bottom: 1px solid rgba(20, 36, 59, 0.15);
-}
-
-.gallery-modal .modal-title {
-  font-family: "Fraunces", serif;
-  font-size: 2rem;
-}
-
-.gallery-modal .modal-body {
-  padding: 35px 0;
-}
-
-.modal-photo {
-  display: block;
-  width: 100%;
-  max-height: 620px;
-  object-fit: cover;
-}
-
-/* Tablets */
+/* ---------- Tablets ---------- */
 @media (max-width: 991px) {
-  .navbar-collapse {
+  .nav-toggle {
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
     padding: 15px 0;
+  }
+  .nav-links.open {
+    display: flex;
   }
 
   .hero {
     min-height: 720px;
   }
-
   .hero-content {
     padding-top: 130px;
   }
-
   .section {
-    padding: 85px 0;
+    padding: 85px var(--gutter);
   }
 
+  .split,
+  #nueva-casa {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .split-reverse > :first-child,
+  .split-reverse > :last-child {
+    order: 0;
+  }
   .photo-tall {
     height: 450px;
   }
-
-  .hero-panorama img {
-    object-position: center;
-  }
 }
 
-/* Celulares */
+/* ---------- Celulares ---------- */
 @media (max-width: 575px) {
   h1 {
     font-size: clamp(2.8rem, 13vw, 4.3rem);
   }
-
   .hero {
     min-height: 690px;
   }
-
-  .hero-panorama img {
+  .hero-image {
     object-position: 55% center;
   }
-
-  .hero-overlay {
+  .hero::before {
     background:
       linear-gradient(90deg, rgba(16, 34, 58, 0.82), rgba(16, 34, 58, 0.38)),
       linear-gradient(0deg, rgba(16, 34, 58, 0.5), transparent);
   }
-
   .hero-footer {
     font-size: 0.56rem;
   }
-
   .section {
-    padding: 70px 0;
+    padding: 70px var(--gutter);
   }
-
   .photo-tall,
   .photo-faith {
     height: 380px;
   }
 
-  .workshop-row {
+  .workshop-list li {
     grid-template-columns: 1fr auto;
     gap: 8px;
   }
-
-  .workshop-row h3 {
+  .workshop-list h3 {
     grid-column: 1 / -1;
     grid-row: 2;
   }
-
   .workshop-time {
     text-align: right;
   }
 
-  .gallery-wide {
-    height: 280px;
+  .gallery-grid {
+    grid-auto-rows: 170px;
+    grid-template-columns: repeat(2, 1fr);
   }
-
-  .gallery-small {
-    height: 170px;
+  .gallery-grid li:first-child {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  .photo-strip figure {
+    height: 260px;
   }
 
   .donation-panel {
     padding: 24px 20px;
   }
-
-  .bank-line strong {
+  .bank-data strong {
     font-size: 0.92rem;
   }
-
   .footer-main {
     flex-direction: column;
   }
 }
 
-/* Si el visitante prefiere menos movimiento, la panorámica queda quieta. */
+/* Movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  .hero-panorama img {
+  .hero-image {
     animation: none;
   }
-
-  .gallery-thumb img {
+  .gallery-grid img {
     transition: none;
   }
 }
