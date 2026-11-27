@@ -1,0 +1,652 @@
+/* =========================================
+   CASA HOGAR SAN ANTONIO DE PADUA
+   Identidad editorial contemporánea
+   ========================================= */
+
+:root {
+  --navy: #10223A;
+  --ink: #14243B;
+  --blue: #48B8F0;
+  --deep-blue: #1F6FA3;
+  --gold: #D9B94D;
+  --paper: #F1F0ED;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Figtree", sans-serif;
+}
+
+h1, h2, blockquote {
+  font-family: "Fraunces", serif;
+  font-weight: 600;
+}
+
+h1 {
+  max-width: 850px;
+  font-size: clamp(3.2rem, 7.5vw, 7rem);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+}
+
+h2 {
+  font-size: clamp(2.4rem, 4.6vw, 4.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+p {
+  line-height: 1.75;
+}
+
+.site-nav {
+  background: rgba(241, 240, 237, 0.96);
+  border-bottom: 1px solid rgba(20, 36, 59, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navy);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+.brand:hover {
+  color: var(--deep-blue);
+}
+
+.brand small {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--gold);
+  color: var(--navy);
+  font-family: "Fraunces", serif;
+}
+
+.nav-link {
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.nav-link:hover {
+  color: var(--deep-blue);
+}
+
+.btn-gold {
+  padding: 0.8rem 1.2rem;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.btn-gold:hover {
+  border-color: #c3a43b;
+  background: #c3a43b;
+  color: var(--navy);
+}
+
+/* HERO PANORÁMICO
+   La imagen se desplaza automáticamente.
+   Con la foto panorámica final, el movimiento será más notorio.
+*/
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 760px;
+  min-height: 100svh;
+  align-items: center;
+  overflow: hidden;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.hero-panorama {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-panorama img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: panorama-move 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* El degradado ayuda a leer el texto sobre la fotografía. */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(16, 34, 58, 0.88) 0%, rgba(16, 34, 58, 0.57) 48%, rgba(16, 34, 58, 0.12) 100%),
+    linear-gradient(0deg, rgba(16, 34, 58, 0.45), transparent 55%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 110px;
+  padding-bottom: 100px;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  color: var(--deep-blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.eyebrow-light {
+  color: var(--gold);
+}
+
+.eyebrow-dark {
+  color: var(--navy);
+}
+
+.hero-copy {
+  max-width: 530px;
+  margin: 1.6rem 0 2rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.1rem;
+}
+
+.hero-footer {
+  position: absolute;
+  right: 0;
+  bottom: 30px;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.68rem;
+  letter-spacing: 0.13em;
+}
+
+/* Movimiento lateral de la fotografía.
+   Se usa un desplazamiento moderado para evitar mostrar bordes vacíos.
+*/
+@keyframes panorama-move {
+  from {
+    transform: scale(1.12) translateX(2%);
+  }
+
+  to {
+    transform: scale(1.12) translateX(-2%);
+  }
+}
+
+.section {
+  padding: 115px 0;
+}
+
+.section-paper {
+  background: var(--paper);
+}
+
+.section-blue {
+  background: #DDEEF8;
+}
+
+.section-dark {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.section-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.body-copy {
+  max-width: 610px;
+  margin-top: 1.3rem;
+  color: #455366;
+  font-size: 1.03rem;
+}
+
+.body-copy-dark {
+  color: #26384D;
+}
+
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  background: #d8e0e5;
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-tall {
+  height: 570px;
+}
+
+.photo-faith {
+  height: 470px;
+  max-width: 430px;
+}
+
+.photo-frame figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 12px 16px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+blockquote {
+  margin-top: 2rem;
+  padding-left: 1.2rem;
+  border-left: 3px solid var(--gold);
+  color: var(--navy);
+  font-size: 1.8rem;
+}
+
+.section-heading {
+  margin-bottom: 3rem;
+}
+
+.workshop-list {
+  margin-top: 3rem;
+  border-top: 1px solid rgba(20, 36, 59, 0.25);
+}
+
+.workshop-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 190px;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 0;
+  border-bottom: 1px solid rgba(20, 36, 59, 0.25);
+}
+
+.workshop-day,
+.workshop-time {
+  color: var(--deep-blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.workshop-row h3 {
+  margin: 0;
+  color: var(--navy);
+  font-family: "Fraunces", serif;
+  font-size: 1.6rem;
+}
+
+.gallery-thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gallery-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-thumb:hover img {
+  transform: scale(1.035);
+}
+
+.gallery-wide {
+  height: 480px;
+}
+
+.gallery-small {
+  height: 232px;
+}
+
+.small-note {
+  margin-top: 1.5rem;
+  color: #697586;
+  font-size: 0.82rem;
+}
+
+.light-note {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.values-block {
+  padding: 28px 32px;
+  border: 1px solid rgba(16, 34, 58, 0.4);
+}
+
+.values-title {
+  font-family: "Fraunces", serif;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.values-block ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 2;
+}
+
+.donation-panel {
+  padding: 35px;
+  border: 1px solid rgba(217, 185, 77, 0.75);
+  background: var(--navy);
+  color: var(--white);
+}
+
+.donation-label {
+  margin-bottom: 0.5rem;
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.donation-panel h3 {
+  margin-bottom: 0.35rem;
+  font-family: "Fraunces", serif;
+  font-size: 1.7rem;
+}
+
+.bank-name {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.bank-data {
+  margin-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bank-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bank-line span {
+  display: block;
+  margin-bottom: 4px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.75rem;
+}
+
+.bank-line strong {
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.copy-button {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font-size: 0.78rem;
+}
+
+.copy-button:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.tax-note {
+  margin: 18px 0 0;
+  color: var(--gold);
+  font-family: "Fraunces", serif;
+  font-style: italic;
+}
+
+.copy-message {
+  min-height: 20px;
+  margin: 8px 0 0;
+  color: #c9e9d1;
+  font-size: 0.82rem;
+}
+
+.contact-info {
+  border-top: 1px solid rgba(20, 36, 59, 0.2);
+}
+
+.contact-item {
+  display: grid;
+  grid-template-columns: 55px 1fr;
+  gap: 15px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(20, 36, 59, 0.2);
+}
+
+.contact-number {
+  color: var(--deep-blue);
+  font-family: "Fraunces", serif;
+  font-size: 1.5rem;
+}
+
+.contact-item h3 {
+  margin-bottom: 12px;
+  font-family: "Fraunces", serif;
+  font-size: 1.6rem;
+}
+
+.contact-item p {
+  margin-bottom: 8px;
+}
+
+.contact-item a {
+  color: var(--deep-blue);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  padding: 30px 0;
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.site-footer p {
+  margin: 18px 0 0;
+  color: var(--gold);
+  font-family: "Fraunces", serif;
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.gallery-modal .modal-content {
+  background: var(--paper);
+  color: var(--navy);
+}
+
+.gallery-modal .modal-header {
+  padding: 25px 4vw;
+  border-bottom: 1px solid rgba(20, 36, 59, 0.15);
+}
+
+.gallery-modal .modal-title {
+  font-family: "Fraunces", serif;
+  font-size: 2rem;
+}
+
+.gallery-modal .modal-body {
+  padding: 35px 0;
+}
+
+.modal-photo {
+  display: block;
+  width: 100%;
+  max-height: 620px;
+  object-fit: cover;
+}
+
+/* Tablets */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    padding: 15px 0;
+  }
+
+  .hero {
+    min-height: 720px;
+  }
+
+  .hero-content {
+    padding-top: 130px;
+  }
+
+  .section {
+    padding: 85px 0;
+  }
+
+  .photo-tall {
+    height: 450px;
+  }
+
+  .hero-panorama img {
+    object-position: center;
+  }
+}
+
+/* Celulares */
+@media (max-width: 575px) {
+  h1 {
+    font-size: clamp(2.8rem, 13vw, 4.3rem);
+  }
+
+  .hero {
+    min-height: 690px;
+  }
+
+  .hero-panorama img {
+    object-position: 55% center;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(90deg, rgba(16, 34, 58, 0.82), rgba(16, 34, 58, 0.38)),
+      linear-gradient(0deg, rgba(16, 34, 58, 0.5), transparent);
+  }
+
+  .hero-footer {
+    font-size: 0.56rem;
+  }
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .photo-tall,
+  .photo-faith {
+    height: 380px;
+  }
+
+  .workshop-row {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  .workshop-row h3 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .workshop-time {
+    text-align: right;
+  }
+
+  .gallery-wide {
+    height: 280px;
+  }
+
+  .gallery-small {
+    height: 170px;
+  }
+
+  .donation-panel {
+    padding: 24px 20px;
+  }
+
+  .bank-line strong {
+    font-size: 0.92rem;
+  }
+
+  .footer-main {
+    flex-direction: column;
+  }
+}
+
+/* Si el visitante prefiere menos movimiento, la panorámica queda quieta. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-panorama img {
+    animation: none;
+  }
+
+  .gallery-thumb img {
+    transition: none;
+  }
+}
